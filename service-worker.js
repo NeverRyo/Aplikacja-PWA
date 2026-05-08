@@ -1,10 +1,12 @@
-const CACHE_NAME = 'netflix-pwa-demo-v4';
+const CACHE_NAME = 'netflix-pwa-demo-v5';
 const ASSETS = [
-  '/',
-  '/index.html',
-  '/styles.css',
-  '/app.js',
-  '/manifest.json'
+  './',
+  './index.html',
+  './styles.css',
+  './app.js',
+  './manifest.json',
+  './assets/icon-192.png',
+  './assets/icon-512.png'
 ];
 
 self.addEventListener('install', (event) => {
@@ -37,6 +39,6 @@ self.addEventListener('fetch', (event) => {
           return response;
         });
       });
-    }).catch(() => caches.match('/index.html'))
+    }).catch(() => caches.match('./index.html'))
   );
 });
