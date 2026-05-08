@@ -311,18 +311,24 @@ window.addEventListener('beforeinstallprompt', (event) => {
 });
 
 installBtn.addEventListener('click', async () => {
-  if (!deferredPrompt) return;
+  if (!deferredPrompt) {
+    alert('Aby zainstalować aplikację, otwórz stronę w Chrome lub Edge przez localhost i kliknij ikonę instalacji w pasku adresu.');
+    return;
+  }
   deferredPrompt.prompt();
   const choiceResult = await deferredPrompt.userChoice;
   if (choiceResult.outcome === 'accepted') {
     console.log('Użytkownik zaakceptował instalację PWA');
   }
   deferredPrompt = null;
-  installBtn.style.display = 'none';
+  installBtn.textContent = 'Zainstalowano';
+  installBtn.disabled = true;
 });
 
 window.addEventListener('appinstalled', () => {
   console.log('Aplikacja została zainstalowana');
+  installBtn.textContent = 'Zainstalowano';
+  installBtn.disabled = true;
 });
 
 if ('serviceWorker' in navigator) {
