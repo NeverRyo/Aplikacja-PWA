@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Netflix 1:1 - PWA Edukacyjna</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="stylesheet" href="styles.css" />
+  <meta name="theme-color" content="#141414" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">NetStudy</div>
+      <nav>
+        <a href="#">Seriale</a>
+        <a href="#">Filmy</a>
+        <a href="#">Moje</a>
+        <a href="#">Konto</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-content">
+          <p class="eyebrow">Edukacyjny projekt PWA</p>
+          <h1>Netflix 1:1 - demo do celów naukowych</h1>
+          <p>Przykładowa strona typu streaming z instalacją PWA, offline i prostą nawigacją.</p>
+          <div class="hero-actions">
+            <button id="installBtn" class="btn btn-primary">Zainstaluj aplikację</button>
+            <button class="btn btn-secondary" onclick="scrollToCatalog()">Zobacz katalog</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="catalog" id="catalog">
+        <h2>Popularne tytuły</h2>
+        <div class="cards" id="cards"></div>
+      </section>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

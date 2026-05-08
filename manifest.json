@@ -1,0 +1,22 @@
+{
+  "name": "NetStudy PWA",
+  "short_name": "NetStudy",
+  "description": "Edukacyjna aplikacja 1:1 Netflix jako PWA.",
+  "lang": "pl-PL",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#141414",
+  "theme_color": "#141414",
+  "icons": [
+    {
+      "src": "https://via.placeholder.com/192.png?text=N",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "https://via.placeholder.com/512.png?text=N",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

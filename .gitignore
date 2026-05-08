@@ -1,0 +1,14 @@
+# System files
+.DS_Store
+Thumbs.db
+
+# Node modules if ever added
+node_modules/
+
+# Vercel cache
+.vercel/
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
