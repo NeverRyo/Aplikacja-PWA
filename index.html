@@ -3,41 +3,101 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Netflix 1:1 - PWA Edukacyjna</title>
+  <title>NetStudy - PWA Streaming</title>
   <link rel="manifest" href="manifest.json" />
   <link rel="stylesheet" href="styles.css" />
   <meta name="theme-color" content="#141414" />
 </head>
 <body>
   <div class="app-shell">
-    <header class="topbar">
-      <div class="brand">NetStudy</div>
-      <nav>
-        <a href="#">Seriale</a>
-        <a href="#">Filmy</a>
-        <a href="#">Moje</a>
-        <a href="#">Konto</a>
-      </nav>
+    <header class="topbar" id="topbar">
+      <div class="left-nav">
+        <div class="brand">NETSTUDY</div>
+        <nav>
+          <a href="#home">Strona główna</a>
+          <a href="#series">Seriale</a>
+          <a href="#movies">Filmy</a>
+          <a href="#top10">Top 10</a>
+          <a href="#my-list">Moja lista</a>
+        </nav>
+      </div>
+      <div class="right-nav">
+        <button id="installBtn" class="icon-btn" aria-label="Zainstaluj aplikację">PWA</button>
+        <span class="kids">Dzieci</span>
+        <div class="avatar" aria-label="Profil użytkownika">N</div>
+      </div>
     </header>
 
     <main>
-      <section class="hero">
-        <div class="hero-content">
-          <p class="eyebrow">Edukacyjny projekt PWA</p>
-          <h1>Netflix 1:1 - demo do celów naukowych</h1>
-          <p>Przykładowa strona typu streaming z instalacją PWA, offline i prostą nawigacją.</p>
+      <section class="hero" id="home">
+        <div class="hero-overlay"></div>
+        <div class="hero-content" id="heroContent">
+          <p class="eyebrow">Oryginalny serial NetStudy</p>
+          <h1>Cyber Akademia</h1>
+          <p class="hero-description">Grupa studentów tworzy aplikację PWA, która niespodziewanie zaczyna działać jak prawdziwa platforma streamingowa.</p>
           <div class="hero-actions">
-            <button id="installBtn" class="btn btn-primary">Zainstaluj aplikację</button>
-            <button class="btn btn-secondary" onclick="scrollToCatalog()">Zobacz katalog</button>
+            <button class="btn btn-light" id="heroPlay">▶ Odtwórz</button>
+            <button class="btn btn-dark" id="heroInfo">ⓘ Więcej informacji</button>
+          </div>
+          <div class="hero-meta">
+            <span>98% zgodności</span>
+            <span>2026</span>
+            <span>2 sezony</span>
+            <span>16+</span>
           </div>
         </div>
       </section>
 
-      <section class="catalog" id="catalog">
-        <h2>Popularne tytuły</h2>
-        <div class="cards" id="cards"></div>
+      <section class="billboard">
+        <div class="billboard-card">
+          <span class="billboard-label">Kontynuuj oglądanie</span>
+          <strong>Algorytm Nocy</strong>
+          <div class="progress"><span style="width: 62%"></span></div>
+        </div>
+        <div class="billboard-card">
+          <span class="billboard-label">Nowy odcinek</span>
+          <strong>Miasto Offline</strong>
+          <div class="progress"><span style="width: 18%"></span></div>
+        </div>
+        <div class="billboard-card">
+          <span class="billboard-label">Polecane dla Ciebie</span>
+          <strong>Projekt: Zaliczenie</strong>
+          <div class="progress"><span style="width: 83%"></span></div>
+        </div>
       </section>
+
+      <section class="catalog" id="catalog" aria-live="polite"></section>
     </main>
+
+    <div class="preview" id="preview" aria-hidden="true">
+      <div class="preview-panel" role="dialog" aria-modal="true" aria-labelledby="previewTitle">
+        <button class="close-preview" id="closePreview" aria-label="Zamknij podgląd">×</button>
+        <div class="preview-hero" id="previewHero">
+          <div class="fake-player">
+            <div class="play-ring">▶</div>
+            <div class="player-bar"><span></span></div>
+          </div>
+        </div>
+        <div class="preview-body">
+          <div>
+            <h2 id="previewTitle"></h2>
+            <p class="preview-meta" id="previewMeta"></p>
+            <p id="previewDescription"></p>
+            <div class="preview-actions">
+              <button class="btn btn-light">▶ Odtwórz</button>
+              <button class="round-btn">＋</button>
+              <button class="round-btn">👍</button>
+            </div>
+          </div>
+          <aside>
+            <p><strong>Obsada:</strong> Ola Nowak, Adam Koder, Maja Script</p>
+            <p><strong>Gatunki:</strong> <span id="previewGenres"></span></p>
+            <p><strong>Jakość:</strong> HD, dźwięk przestrzenny</p>
+          </aside>
+        </div>
+        <div class="episodes" id="episodes"></div>
+      </div>
+    </div>
   </div>
 
   <script src="app.js"></script>
