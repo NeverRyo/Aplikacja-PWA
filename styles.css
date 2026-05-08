@@ -125,7 +125,7 @@ nav a:hover {
   padding: 9rem 4vw 7rem;
   background-image:
     linear-gradient(90deg, rgba(0, 0, 0, 0.9) 0%, rgba(0, 0, 0, 0.58) 38%, rgba(0, 0, 0, 0.04) 72%),
-    url('https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=1600&q=80');
+    url('https://image.tmdb.org/t/p/original/56v2KjBlU4XaOv9rVYEQypROD7P.jpg');
   background-size: cover;
   background-position: center;
 }
@@ -305,7 +305,7 @@ nav a:hover {
 .rail {
   display: grid;
   grid-auto-flow: column;
-  grid-auto-columns: minmax(220px, 18vw);
+  grid-auto-columns: minmax(190px, 15vw);
   gap: 0.55rem;
   overflow-x: auto;
   overflow-y: visible;
@@ -319,7 +319,7 @@ nav a:hover {
 
 .card {
   position: relative;
-  min-height: 128px;
+  min-height: 285px;
   overflow: hidden;
   border-radius: 4px;
   background: var(--panel);
@@ -338,7 +338,8 @@ nav a:hover {
 
 .card img {
   width: 100%;
-  aspect-ratio: 16 / 9;
+  height: 100%;
+  min-height: 285px;
   display: block;
   object-fit: cover;
 }
@@ -396,7 +397,7 @@ nav a:hover {
 
 .ranked-card {
   display: grid;
-  grid-template-columns: 34% 66%;
+  grid-template-columns: 38% 62%;
   background: transparent;
 }
 
@@ -414,6 +415,10 @@ nav a:hover {
 .ranked-card .card-gradient,
 .ranked-card .card-body {
   grid-column: 2;
+}
+
+.ranked-card img {
+  height: 285px;
 }
 
 .preview {
@@ -589,7 +594,7 @@ nav a:hover {
   }
 
   .rail {
-    grid-auto-columns: minmax(190px, 62vw);
+    grid-auto-columns: minmax(165px, 54vw);
   }
 
   .preview-body {

@@ -1,7 +1,7 @@
 {
-  "name": "NetStudy PWA",
-  "short_name": "NetStudy",
-  "description": "Edukacyjna aplikacja 1:1 Netflix jako PWA.",
+  "name": "Netflix PWA Demo",
+  "short_name": "Netflix",
+  "description": "Edukacyjne demo interfejsu Netflix jako aplikacja PWA.",
   "lang": "pl-PL",
   "start_url": "/",
   "display": "standalone",

@@ -1,4 +1,4 @@
-const CACHE_NAME = 'netstudy-pwa-v2';
+const CACHE_NAME = 'netflix-pwa-demo-v3';
 const ASSETS = [
   '/',
   '/index.html',
